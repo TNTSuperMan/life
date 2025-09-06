@@ -11,7 +11,7 @@ const { alloc_board, initialize_board, generate_screen, free_screen, memory } = 
 const canvas = document.querySelector("canvas")!;
 const ctx = canvas.getContext("2d")!;
 
-const BOARD_LEN = 262144;
+const BOARD_LEN = 65536;
 
 const board_ptr = alloc_board();
 const board = new Uint8Array(memory.buffer, board_ptr, BOARD_LEN);
@@ -31,7 +31,7 @@ document.getElementById("rand")!.onclick = () => {
 document.getElementById("draw")!.onclick = () => {
     const screen_ptr = generate_screen();
     const screen = new Uint8ClampedArray(memory.buffer, screen_ptr, BOARD_LEN*4);
-    const image = new ImageData(screen, 512);
+    const image = new ImageData(screen, 256);
     ctx.putImageData(image, 0, 0);
     free_screen(screen_ptr);
 }
