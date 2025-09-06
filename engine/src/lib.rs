@@ -2,6 +2,7 @@ use std::sync::Mutex;
 use once_cell::sync::Lazy;
 
 mod screen;
+mod step;
 
 const BOARD_SIZE: usize = 65536;
 
@@ -27,6 +28,11 @@ pub extern "C" fn initialize_board(ptr: *mut bool) {
     *global_board = board;
 }
 
+#[no_mangle]
+pub extern "C" fn step() {
+    let mut board = BOARD.lock().unwrap();
+    *board = step::step(*board);
+}
 
 #[no_mangle]
 pub extern "C" fn generate_screen() -> *const u8 {
