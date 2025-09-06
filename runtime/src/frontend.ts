@@ -12,7 +12,7 @@ const { alloc_board, initialize_board, step, generate_screen, free_screen, memor
 const canvas = document.querySelector("canvas")!;
 const ctx = canvas.getContext("2d")!;
 
-const BOARD_WIDTH = 300;
+const BOARD_WIDTH = 341;
 const BOARD_LEN = BOARD_WIDTH * BOARD_WIDTH;
 
 const board_ptr = alloc_board();
