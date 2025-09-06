@@ -6,7 +6,7 @@ const server = serve({
     // Serve index.html for all unmatched routes.
     "/*": index,
 
-    "/wasm": file(import.meta.dir + "/../../engine/dist/debug.wasm"),
+    "/wasm": file(import.meta.dir + "/../../engine/dist/release.wasm"),
   },
 
   development: process.env.NODE_ENV !== "production" && {

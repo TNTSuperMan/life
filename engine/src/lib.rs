@@ -4,7 +4,8 @@ use once_cell::sync::Lazy;
 mod screen;
 mod step;
 
-const BOARD_SIZE: usize = 65536;
+const BOARD_WIDTH: usize = 300;
+const BOARD_SIZE: usize = BOARD_WIDTH * BOARD_WIDTH;
 
 static BOARD: Lazy<Mutex<[u8; BOARD_SIZE]>> =
     Lazy::new(|| Mutex::new([0; BOARD_SIZE]));

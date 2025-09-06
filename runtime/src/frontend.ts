@@ -12,7 +12,8 @@ const { alloc_board, initialize_board, step, generate_screen, free_screen, memor
 const canvas = document.querySelector("canvas")!;
 const ctx = canvas.getContext("2d")!;
 
-const BOARD_LEN = 65536;
+const BOARD_WIDTH = 300;
+const BOARD_LEN = BOARD_WIDTH * BOARD_WIDTH;
 
 const board_ptr = alloc_board();
 const board: Uint8Array|null = new Uint8Array(memory.buffer, board_ptr, BOARD_LEN);
@@ -31,7 +32,7 @@ document.getElementById("step")!.onclick = () => {
 
     const screen_ptr = generate_screen();
     const screen = new Uint8ClampedArray(memory.buffer, screen_ptr, BOARD_LEN*4);
-    const image = new ImageData(screen, 256);
+    const image = new ImageData(screen, BOARD_WIDTH);
     ctx.putImageData(image, 0, 0);
     free_screen(screen_ptr);
 }
@@ -40,7 +41,7 @@ requestAnimationFrame(function loop(){
 
     const screen_ptr = generate_screen();
     const screen = new Uint8ClampedArray(memory.buffer, screen_ptr, BOARD_LEN*4);
-    const image = new ImageData(screen, 256);
+    const image = new ImageData(screen, BOARD_WIDTH);
     ctx.putImageData(image, 0, 0);
     free_screen(screen_ptr);
     requestAnimationFrame(loop);
