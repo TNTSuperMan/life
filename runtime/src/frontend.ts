@@ -14,21 +14,11 @@ const ctx = canvas.getContext("2d")!;
 const BOARD_LEN = 65536;
 
 const board_ptr = alloc_board();
-const board = new Uint8Array(memory.buffer, board_ptr, BOARD_LEN);
+const board: Uint8Array|null = new Uint8Array(memory.buffer, board_ptr, BOARD_LEN);
+board.set(new Uint8Array(BOARD_LEN).map(()=>Math.round(Math.random())));
+initialize_board(board_ptr);
 
-document.getElementById("zero")!.onclick = () => {
-    board.set(new Uint8Array(BOARD_LEN));
-}
-
-document.getElementById("one")!.onclick = () => {
-    board.set(new Uint8Array(BOARD_LEN).fill(1));
-}
-
-document.getElementById("rand")!.onclick = () => {
-    board.set(new Uint8Array(BOARD_LEN).map(()=>Math.round(Math.random())));
-}
-
-document.getElementById("draw")!.onclick = () => {
+document.getElementById("step")!.onclick = () => {
     const screen_ptr = generate_screen();
     const screen = new Uint8ClampedArray(memory.buffer, screen_ptr, BOARD_LEN*4);
     const image = new ImageData(screen, 256);
