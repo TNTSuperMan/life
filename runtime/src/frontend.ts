@@ -27,15 +27,6 @@ init[256] = 1;
 board.set(init);
 initialize_board(board_ptr);
 
-document.getElementById("step")!.onclick = () => {
-    step();
-
-    const screen_ptr = generate_screen();
-    const screen = new Uint8ClampedArray(memory.buffer, screen_ptr, BOARD_LEN*4);
-    const image = new ImageData(screen, BOARD_WIDTH);
-    ctx.putImageData(image, 0, 0);
-    free_screen(screen_ptr);
-}
 requestAnimationFrame(function loop(){
     step();
 
