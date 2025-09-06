@@ -6,22 +6,22 @@ mod step;
 
 const BOARD_SIZE: usize = 65536;
 
-static BOARD: Lazy<Mutex<[bool; BOARD_SIZE]>> =
-    Lazy::new(|| Mutex::new([false; BOARD_SIZE]));
+static BOARD: Lazy<Mutex<[u8; BOARD_SIZE]>> =
+    Lazy::new(|| Mutex::new([0; BOARD_SIZE]));
 
 #[no_mangle]
-pub extern "C" fn alloc_board() -> *mut bool {
-    let mut board = vec![false; BOARD_SIZE].into_boxed_slice();
+pub extern "C" fn alloc_board() -> *mut u8 {
+    let mut board = vec![0; BOARD_SIZE].into_boxed_slice();
     let ptr = board.as_mut_ptr();
     std::mem::forget(board);
     ptr
 }
 
 #[no_mangle]
-pub extern "C" fn initialize_board(ptr: *mut bool) {
+pub extern "C" fn initialize_board(ptr: *mut u8) {
     let raw_board = unsafe { std::slice::from_raw_parts(ptr, BOARD_SIZE) };
 
-    let mut board = [false; BOARD_SIZE];
+    let mut board = [0; BOARD_SIZE];
     board.copy_from_slice(raw_board);
 
     let mut global_board = BOARD.lock().unwrap();

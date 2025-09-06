@@ -1,27 +1,27 @@
 use crate::BOARD_SIZE;
 
-pub fn step(board: [bool; BOARD_SIZE]) -> [bool; BOARD_SIZE] {
-    let mut after = [false; BOARD_SIZE];
+pub fn step(board: [u8; BOARD_SIZE]) -> [u8; BOARD_SIZE] {
+    let mut after = [0u8; BOARD_SIZE];
 
     for (i, &cell) in board.iter().enumerate() {
         let count: u8 =
-            (*board.get(i.wrapping_add(1)                  ).unwrap_or(&false) as u8) +
-            (*board.get(i.wrapping_add(1).wrapping_add(256)).unwrap_or(&false) as u8) +
-            (*board.get(i                .wrapping_add(256)).unwrap_or(&false) as u8) +
-            (*board.get(i.wrapping_sub(1).wrapping_add(256)).unwrap_or(&false) as u8) +
-            (*board.get(i.wrapping_sub(1)                  ).unwrap_or(&false) as u8) +
-            (*board.get(i.wrapping_sub(1).wrapping_sub(256)).unwrap_or(&false) as u8) +
-            (*board.get(i                .wrapping_sub(256)).unwrap_or(&false) as u8) +
-            (*board.get(i.wrapping_add(1).wrapping_sub(256)).unwrap_or(&false) as u8);
+            (*board.get(i.wrapping_add(1)                  ).unwrap_or(&0) as u8) +
+            (*board.get(i.wrapping_add(1).wrapping_add(256)).unwrap_or(&0) as u8) +
+            (*board.get(i                .wrapping_add(256)).unwrap_or(&0) as u8) +
+            (*board.get(i.wrapping_sub(1).wrapping_add(256)).unwrap_or(&0) as u8) +
+            (*board.get(i.wrapping_sub(1)                  ).unwrap_or(&0) as u8) +
+            (*board.get(i.wrapping_sub(1).wrapping_sub(256)).unwrap_or(&0) as u8) +
+            (*board.get(i                .wrapping_sub(256)).unwrap_or(&0) as u8) +
+            (*board.get(i.wrapping_add(1).wrapping_sub(256)).unwrap_or(&0) as u8);
         if count > 8 {
             unreachable!();
         }
-        if !cell  {
-            after[i] = count == 3;
+        if cell == 0 {
+            after[i] = if count == 3 { 1 } else { 0 };
         } else {
             match count {
-                2 => { after[i] = true; }
-                3 => { after[i] = true; }
+                2 => { after[i] = 1; }
+                3 => { after[i] = 1; }
                 _ => {}
             }
         }
