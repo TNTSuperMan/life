@@ -35,3 +35,13 @@ document.getElementById("step")!.onclick = () => {
     ctx.putImageData(image, 0, 0);
     free_screen(screen_ptr);
 }
+requestAnimationFrame(function loop(){
+    step();
+
+    const screen_ptr = generate_screen();
+    const screen = new Uint8ClampedArray(memory.buffer, screen_ptr, BOARD_LEN*4);
+    const image = new ImageData(screen, 256);
+    ctx.putImageData(image, 0, 0);
+    free_screen(screen_ptr);
+    requestAnimationFrame(loop);
+})
