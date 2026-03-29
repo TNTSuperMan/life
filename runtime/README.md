@@ -1,4 +1,5 @@
-# bun-react-template
+# life
+RustをWASMにしてブラウザにのっけた速めのライフゲームエンジン
 
 To install dependencies:
 
